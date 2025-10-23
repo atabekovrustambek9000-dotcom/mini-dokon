@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Uzum Mini Do‘kon</title>
+  <style>
+    body { font-family: 'Poppins', sans-serif; background: #fafafa; margin: 0; padding: 0; }
+    header { background: #6b21a8; color: white; text-align: center; padding: 15px; font-size: 20px; }
+    .products { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 15px; padding: 15px; }
+    .card { background: white; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); overflow: hidden; transition: 0.3s; }
+    .card:hover { transform: scale(1.03); }
+    .card img { width: 100%; height: 150px; object-fit: cover; }
+    .card-content { padding: 10px; }
+    .name { font-weight: 600; font-size: 14px; color: #333; }
+    .price { color: #6b21a8; font-weight: bold; margin-top: 5px; }
+    .btn { display: block; text-align: center; background: #6b21a8; color: white; padding: 8px; border-radius: 6px; margin: 10px; text-decoration: none; }
+    .btn:hover { background: #581c87; }
+  </style>
+</head>
+<body>
+  <header>🛍 Yengiyer Mobile — Mini Do‘kon</header>
+  <div class="products">
+    {% for product in products %}
+      <div class="card">
+        <img src="{{ product.image }}" alt="{{ product.name }}">
+        <div class="card-content">
+          <div class="name">{{ product.name }}</div>
+          <div class="price">{{ product.price }}</div>
+          <a href="#" class="btn">Savatga qo‘shish</a>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</body>
+</html>
